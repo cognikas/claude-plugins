@@ -30,10 +30,21 @@ claude plugin install <plugin>@cognikas
 
 ## Already have a `cognikas` marketplace?
 
-Earlier, the `cognikas` marketplace came from `cognikas/collab-plugin`. Run the add command above once. Claude Code
-points the existing `cognikas` marketplace at this repository and keeps what you have installed, including
-`collab-channel`'s settings and channel membership. Plugin IDs don't change (`collab-channel@cognikas`), so the
-`--dangerously-load-development-channels plugin:collab-channel@cognikas` flag keeps working.
+Earlier, the `cognikas` marketplace came from `cognikas/collab-plugin`. To move it here and keep what you have
+installed, including `collab-channel`'s settings and channel membership:
+
+1. In `~/.claude/settings.json` (`%USERPROFILE%\.claude\settings.json` on Windows), find
+   `extraKnownMarketplaces` → `cognikas` → `source` and change `"repo": "cognikas/collab-plugin"` to
+   `"repo": "cognikas/claude-plugins"`.
+2. Run:
+
+   ```bash
+   claude plugin marketplace add cognikas/claude-plugins
+   ```
+
+Without step 1, the add fails with `its source doesn't match its extraKnownMarketplaces entry`. Plugin IDs don't
+change (`collab-channel@cognikas`), so the `--dangerously-load-development-channels plugin:collab-channel@cognikas`
+flag keeps working. Restart open sessions to pick up new plugins.
 
 Don't run `/plugin marketplace remove cognikas` to switch. Removing a marketplace uninstalls its plugins and deletes
 their saved settings and data.

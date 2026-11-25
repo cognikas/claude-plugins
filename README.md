@@ -1,0 +1,90 @@
+# Cognikas plugins for Claude Code
+
+The `cognikas` plugin marketplace: one place to install every Cognikas plugin for
+[Claude Code](https://code.claude.com). Each plugin lives in its own repository. This repository only holds the
+catalog (`.claude-plugin/marketplace.json`).
+
+## Install
+
+In Claude Code:
+
+```text
+/plugin marketplace add cognikas/claude-plugins
+/plugin install <plugin>@cognikas
+```
+
+From a terminal:
+
+```bash
+claude plugin marketplace add cognikas/claude-plugins
+claude plugin install <plugin>@cognikas
+```
+
+## Plugins
+
+| Plugin | What it does | Install | Source | License |
+|---|---|---|---|---|
+| `aws-signin` | Sign in to AWS from the command line without handling secrets: IAM Identity Center, `aws login`, device code from your phone, roles with MFA | `aws-signin@cognikas` | [cognikas/aws-signin](https://github.com/cognikas/aws-signin) | MIT |
+| `collab-channel` | Live channel between interactive Claude Code sessions: messages by topic, presence, shared context, file claims | `collab-channel@cognikas` | [cognikas/collab-plugin](https://github.com/cognikas/collab-plugin) | Apache-2.0 |
+| `open-lienzo` | Local, git-versioned copy of your claude.ai artifacts and a viewer for it | `open-lienzo@cognikas` | [cognikas/open-lienzo](https://github.com/cognikas/open-lienzo) | MIT |
+
+## Already have a `cognikas` marketplace?
+
+Earlier, the `cognikas` marketplace came from `cognikas/collab-plugin`. Run the add command above once. Claude Code
+points the existing `cognikas` marketplace at this repository and keeps what you have installed, including
+`collab-channel`'s settings and channel membership. Plugin IDs don't change (`collab-channel@cognikas`), so the
+`--dangerously-load-development-channels plugin:collab-channel@cognikas` flag keeps working.
+
+Don't run `/plugin marketplace remove cognikas` to switch. Removing a marketplace uninstalls its plugins and deletes
+their saved settings and data.
+
+## Updates
+
+```text
+/plugin marketplace update cognikas
+```
+
+This refreshes the catalog and updates the plugins installed from it. To update automatically, turn on auto-update
+for `cognikas` in `/plugin`, on the Marketplaces tab.
+
+## For a team
+
+Commit this to a project's `.claude/settings.json`. Teammates get the marketplace when they trust the folder, then
+install the plugins they want:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "cognikas": {
+      "source": { "source": "github", "repo": "cognikas/claude-plugins" }
+    }
+  }
+}
+```
+
+## Adding a plugin
+
+1. The plugin repository needs `.claude-plugin/plugin.json` with a `name` and a `version`. Bump the `version` on
+   every release, because users stay on their cached copy until it changes.
+2. Add an entry to `.claude-plugin/marketplace.json`. Its `name` must match `plugin.json`:
+
+   ```json
+   { "name": "<plugin>", "source": { "source": "github", "repo": "cognikas/<repo>" }, "description": "..." }
+   ```
+
+   If the plugin sits in a subfolder of its repository, use `git-subdir` with a full HTTPS URL. The `owner/repo`
+   shorthand clones over SSH and fails for anyone without GitHub SSH keys:
+
+   ```json
+   { "name": "<plugin>", "source": { "source": "git-subdir", "url": "https://github.com/cognikas/<repo>.git", "path": "plugin" }, "description": "..." }
+   ```
+
+3. Check it: `claude plugin validate .`, then `claude plugin marketplace add ./` and
+   `claude plugin install <plugin>@cognikas`.
+
+Plugins listed here are public. A plugin in a private repository installs only for people with access to that
+repository.
+
+## License
+
+The catalog is [MIT](LICENSE). Each plugin has its own license, shown in the table above.

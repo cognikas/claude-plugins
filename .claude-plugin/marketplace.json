@@ -1,0 +1,27 @@
+{
+  "name": "cognikas",
+  "description": "Claude Code plugins from Cognikas",
+  "owner": {
+    "name": "Cognikas"
+  },
+  "plugins": [
+    {
+      "name": "collab-channel",
+      "source": { "source": "git-subdir", "url": "https://github.com/cognikas/collab-plugin.git", "path": "plugin" },
+      "description": "Live channel between interactive Claude Code sessions, organized by topic: messages to a topic or a person, presence, shared context, file claims and finished-work notifications.",
+      "category": "productivity"
+    },
+    {
+      "name": "open-lienzo",
+      "source": { "source": "git-subdir", "url": "https://github.com/cognikas/open-lienzo.git", "path": "plugin" },
+      "description": "Local, git-versioned copy of your claude.ai artifacts and the open-lienzo viewer: find, status, pull, push, db.",
+      "category": "productivity"
+    },
+    {
+      "name": "aws-signin",
+      "source": { "source": "github", "repo": "cognikas/aws-signin" },
+      "description": "Sign in to AWS from the command line without handling secrets: IAM Identity Center, aws login, device code from another device, roles with MFA, and credentials for tools that can't read SSO profiles.",
+      "category": "development"
+    }
+  ]
+}

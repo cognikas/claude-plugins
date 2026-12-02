@@ -1,0 +1,12 @@
+{
+  "name": "lean-orchestration",
+  "version": "1.0.0",
+  "description": "Keep token use low on large, multi-agent tasks: fresh short-lived subagents with tight briefs, capped work streams, the right model per kind of work, reviews matched to risk, a daily budget, and a token report from your own transcripts.",
+  "author": {
+    "name": "Cognikas"
+  },
+  "homepage": "https://github.com/cognikas/claude-plugins/tree/main/plugins/lean-orchestration",
+  "repository": "https://github.com/cognikas/claude-plugins",
+  "license": "MIT",
+  "keywords": ["tokens", "cost", "subagents", "orchestration", "context", "budget", "prompt-caching"]
+}

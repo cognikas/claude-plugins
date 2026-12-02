@@ -22,6 +22,12 @@
       "source": { "source": "github", "repo": "cognikas/aws-signin" },
       "description": "Sign in to AWS from the command line without handling secrets: IAM Identity Center, aws login, device code from another device, roles with MFA, and credentials for tools that can't read SSO profiles.",
       "category": "development"
+    },
+    {
+      "name": "lean-orchestration",
+      "source": "./plugins/lean-orchestration",
+      "description": "Keep token use low on large, multi-agent tasks: fresh short-lived subagents with tight briefs, capped work streams, the right model per kind of work, reviews matched to risk, a daily budget, and a token report from your own transcripts.",
+      "category": "productivity"
     }
   ]
 }

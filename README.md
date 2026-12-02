@@ -1,8 +1,8 @@
 # Cognikas plugins for Claude Code
 
 The `cognikas` plugin marketplace: one place to install every Cognikas plugin for
-[Claude Code](https://code.claude.com). Each plugin lives in its own repository. This repository only holds the
-catalog (`.claude-plugin/marketplace.json`).
+[Claude Code](https://code.claude.com). Most plugins live in their own repository. Small plugins made only of skills
+live here, under `plugins/`. The catalog is `.claude-plugin/marketplace.json`.
 
 ## Install
 
@@ -26,6 +26,7 @@ claude plugin install <plugin>@cognikas
 |---|---|---|---|---|
 | `aws-signin` | Sign in to AWS from the command line without handling secrets: IAM Identity Center, `aws login`, device code from your phone, roles with MFA | `aws-signin@cognikas` | [cognikas/aws-signin](https://github.com/cognikas/aws-signin) | MIT |
 | `collab-channel` | Live channel between interactive Claude Code sessions: messages by topic, presence, shared context, file claims | `collab-channel@cognikas` | [cognikas/collab-plugin](https://github.com/cognikas/collab-plugin) | Apache-2.0 |
+| `lean-orchestration` | Keep token use low on large, multi-agent tasks: fresh short-lived subagents, capped work streams, the right model per kind of work, reviews matched to risk, a daily budget and a token report | `lean-orchestration@cognikas` | [plugins/lean-orchestration](plugins/lean-orchestration) | MIT |
 | `open-lienzo` | Local, git-versioned copy of your claude.ai artifacts and a viewer for it | `open-lienzo@cognikas` | [cognikas/open-lienzo](https://github.com/cognikas/open-lienzo) | MIT |
 
 ## Already have a `cognikas` marketplace?
@@ -82,6 +83,8 @@ install the plugins they want:
    ```json
    { "name": "<plugin>", "source": { "source": "github", "repo": "cognikas/<repo>" }, "description": "..." }
    ```
+
+   A plugin kept in this repository uses a relative path: `"source": "./plugins/<plugin>"`.
 
    If the plugin sits in a subfolder of its repository, use `git-subdir` with a full HTTPS URL. The `owner/repo`
    shorthand clones over SSH and fails for anyone without GitHub SSH keys:

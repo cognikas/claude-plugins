@@ -1,0 +1,12 @@
+{
+  "name": "session-orchestration",
+  "version": "1.0.0",
+  "description": "Run one project across several Claude Code sessions: mark one as the orchestrator and the rest as specialized workers, with your rules, one place for your approvals, a shared folder for state and handoffs, a queue for shared code, and an integration branch that collects the work.",
+  "author": {
+    "name": "Cognikas"
+  },
+  "homepage": "https://github.com/cognikas/claude-plugins/tree/main/plugins/session-orchestration",
+  "repository": "https://github.com/cognikas/claude-plugins",
+  "license": "MIT",
+  "keywords": ["sessions", "orchestration", "multi-agent", "coordination", "handoff", "git-worktree", "integration-branch"]
+}

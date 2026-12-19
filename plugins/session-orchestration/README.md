@@ -1,0 +1,84 @@
+# session-orchestration
+
+A Claude Code plugin for running one project across several sessions that are open at the same time.
+
+Several sessions on one project soon get in each other's way. They ask you the same question twice, change the same files, merge without telling the others, and each keeps its notes somewhere else. This plugin gives them roles, rules and a shared folder:
+
+- **One orchestrator.** You mark one session as the orchestrator and set the rules there. It keeps the state, orders the work and brings it together.
+- **Specialized workers.** You mark the other sessions as workers, each with one responsibility. They take only their own work, while there is some.
+- **One place for your approvals.** Questions come to you in one list, from the orchestrator. A "yes" passed on by another session never counts as yours.
+- **A shared folder.** `orchestra/` holds the rules, the board, every session's state and every session's handoff, so work survives a restart.
+- **A queue for shared code.** If two pieces of work touch the same files, the second one starts from the first one's result.
+- **An integration branch.** Finished branches go in one at a time, tested on the merged result, and collect there until you decide to ship.
+- **Suggestions.** When the orchestrator keeps repeating the same kind of work, such as tests before a merge or security reviews, it offers you a specialized session for it.
+
+## Install
+
+```text
+/plugin marketplace add cognikas/claude-plugins
+/plugin install session-orchestration@cognikas
+```
+
+In sessions that are already open, run `/reload-plugins`.
+
+## Use
+
+1. Give your sessions names, with `claude --name shop-lead` or `/rename shop-lead`. Each session's folder carries its name.
+2. In one session:
+
+   ```text
+   /session-orchestration:orchestrator shop
+   ```
+
+   It asks for the rules in one list, with suggested answers. Reply "ok", or only with what you want to change.
+3. In each of the others, with its responsibility:
+
+   ```text
+   /session-orchestration:worker shop the public site and the admin pages
+   ```
+
+   It shows you the rules, you accept them there once, and it joins.
+
+From then on, talk to the orchestrator: "what needs me?", "pause everybody", "put the logo before the colors".
+
+Only you can give a role: Claude can't run these two commands by itself. Several orchestras can run on one computer, each with its own name, orchestrator and folder.
+
+## The folder
+
+```text
+orchestra/
+├── orchestra.md          name, orchestrator, each session and its responsibility
+├── rules.md              your rules, with a version number
+├── board.md              ready work in order, queues, merge order, repeated work
+├── questions.md          what waits for you, and what you answered
+├── shop-lead/
+│   └── handoff.md
+└── web/                  one folder per worker
+    ├── role.md           its responsibility, code, checkouts and limits
+    ├── state.md          what it is doing, what is next, what it waits for
+    ├── briefs/           work given to it
+    ├── handoff.md        where it stopped and how to continue
+    └── reports/          test results and notes
+```
+
+Each file has one writer. Inside a git repository, the folder is excluded locally, so it isn't committed. Besides it, the plugin keeps one small file in your home folder, `~/.session-orchestration/orchestras.json`, with the name, folder and orchestrator of each orchestra. It sends nothing anywhere.
+
+## Good to know
+
+- It needs a Claude Code version in which sessions on the same computer can message each other. To work with other people's computers, see [collab-channel](https://github.com/cognikas/collab-plugin).
+- The rules tell Claude how to work. They don't replace your permission settings, and you may still see permission prompts.
+- More open sessions use more tokens. For subagents inside one session and for measuring token use, see [lean-orchestration](../lean-orchestration).
+
+## Files
+
+| File | What it is |
+|---|---|
+| `skills/orchestrator/SKILL.md` | The command that makes a session the orchestrator |
+| `skills/worker/SKILL.md` | The command that makes a session a worker |
+| `skills/session-orchestration/SKILL.md` | The method both follow |
+| `skills/session-orchestration/templates/` | Templates for the shared folder, briefs and messages |
+| `evals/` | Test cases. Run them with `claude plugin eval . --scaffold --allow-tools Write Edit` |
+
+## License
+
+MIT, as for the rest of this repository.

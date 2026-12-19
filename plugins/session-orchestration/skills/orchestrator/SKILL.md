@@ -1,0 +1,69 @@
+---
+name: orchestrator
+description: Make this session the orchestrator of a group of Claude Code sessions (an "orchestra"), set the group's rules and create its shared folder. Also continues or replaces an existing orchestrator.
+argument-hint: "[orchestra name]"
+disable-model-invocation: true
+---
+
+# Become the orchestrator
+
+The person typed this command, so this session is now the orchestrator of an orchestra. Name given: `$ARGUMENTS` (may be empty).
+
+First read the method, `${CLAUDE_PLUGIN_ROOT}/skills/session-orchestration/SKILL.md`. It explains the folder, the messages and your duties. Then set up.
+
+## 1. Look before you ask
+
+Find out what you can, without changing anything:
+
+- **This session's name.** `ListAgents` says it on its first line. If it is only an automatic one (usually the folder's name and two characters, like `my-app-3f`), ask the person to give it a real one with `/rename`, and stop there: the folders carry the sessions' names.
+- **The orchestras on this computer:** `~/.session-orchestration/orchestras.json`. It may not exist yet.
+- **The project:** whether this folder is in a git repository, its checkouts (`git worktree list`), its main branch, whether there is already a branch where work is collected before the main one, and any rules the project already has (CLAUDE.md, a handoff file, CODEOWNERS).
+- **The other sessions** that are running, from `ListAgents`.
+
+## 2. New, continuing or replacing
+
+- **No orchestra with this name:** go on with step 3.
+- **It exists and this session is its orchestrator:** you are continuing. Read `orchestra.md`, `rules.md`, `board.md`, `questions.md`, every worker's `state.md` and your own `handoff.md`. Tell the person where things stand, and skip the rest.
+- **It exists with another orchestrator:** say who it is and whether that session is running, and ask whether to replace it. If the answer is yes, read the same files, put this session's name in `orchestra.md` and in the list, create your own folder, and tell the workers and the earlier orchestrator.
+
+## 3. Ask for the rules, once
+
+Ask everything in **one numbered list**, each line with the answer you suggest from what you found. The person can reply "ok", or only with the numbers they want to change. Leave out what doesn't apply, such as git questions outside a repository.
+
+1. **Name** of the orchestra, if none was given.
+2. **Folder.** Suggest `orchestra` in the folder that holds the project's checkouts, or else in the project's folder.
+3. **Sessions and responsibilities.** A table with one line per session: its specialty and the code or area it owns. Include what you own yourself.
+4. **What goes ahead without asking.** Suggest: commits on a session's own branch, tests, and messages inside the orchestra.
+5. **What always needs the person's yes.** Suggest: merging to the main branch, releases and deploys, production data, messages to people, text that customers read, spending, accounts and outside services, making anything public, deleting.
+6. **The integration branch,** its name, and whether you may push branches, open draft pull requests and merge into it without asking once the tests pass and required reviews are approved.
+7. **Reports.** Suggest: only when something is finished or needs the person.
+8. **Reaching the person** when they are away, and a daily budget, if they want either.
+
+Don't create anything before the answer.
+
+## 4. Create the folder
+
+1. Create it with the files from `${CLAUDE_PLUGIN_ROOT}/skills/session-orchestration/templates/`, filled in with the answers: `orchestra.md`, `rules.md`, `board.md`, `questions.md`, and `<this session's name>/handoff.md`. Each worker's folder is created when it joins.
+2. If it is inside a git repository, keep it out of git without touching shared files: add its path to the file that `git rev-parse --git-path info/exclude` names.
+3. Add the orchestra to `~/.session-orchestration/orchestras.json`, keeping the entries that are there:
+
+   ```json
+   [{ "name": "shop", "folder": "/work/shop/orchestra", "orchestrator": "shop-lead" }]
+   ```
+
+4. If there is no integration branch and the person agreed to one, create it from the main branch.
+
+## 5. Tell the person what to do next
+
+Give them, ready to paste:
+
+- the line for each worker session: `/session-orchestration:worker <orchestra> <responsibility>`;
+- for running sessions that don't know the command yet, `/reload-plugins` first;
+- the two lines that make the roles survive a restart, offered for the CLAUDE.md of the folder where the sessions start. Add them only if the person agrees. The paths are relative to that CLAUDE.md:
+
+  ```markdown
+  @orchestra/orchestra.md
+  @orchestra/rules.md
+  ```
+
+Don't message sessions to recruit them. A session joins when the person gives it its role.

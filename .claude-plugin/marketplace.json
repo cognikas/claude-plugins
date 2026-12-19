@@ -28,6 +28,12 @@
       "source": "./plugins/lean-orchestration",
       "description": "Keep token use low on large, multi-agent tasks: fresh short-lived subagents with tight briefs, capped work streams, the right model per kind of work, reviews matched to risk, a daily budget, and a token report from your own transcripts.",
       "category": "productivity"
+    },
+    {
+      "name": "session-orchestration",
+      "source": "./plugins/session-orchestration",
+      "description": "Run one project across several Claude Code sessions: mark one as the orchestrator and the rest as specialized workers, with your rules, one place for your approvals, a shared folder for state and handoffs, a queue for shared code, and an integration branch that collects the work.",
+      "category": "productivity"
     }
   ]
 }

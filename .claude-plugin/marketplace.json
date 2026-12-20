@@ -34,6 +34,12 @@
       "source": "./plugins/session-orchestration",
       "description": "Run one project across several Claude Code sessions: mark one as the orchestrator and the rest as specialized workers, with your rules, one place for your approvals, a shared folder for state and handoffs, a queue for shared code, and an integration branch that collects the work.",
       "category": "productivity"
+    },
+    {
+      "name": "save-point",
+      "source": "./plugins/save-point",
+      "description": "Save where a session is before you compact, clear, restart or stop: one handoff file that stands on its own, the line to type next, and a suggested and an alternative way to continue. Configurable location, for projects with several sessions.",
+      "category": "productivity"
     }
   ]
 }

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: place-from-another-session
+context:
+  scaffold_script: project.sh

@@ -28,6 +28,7 @@ claude plugin install <plugin>@cognikas
 | `collab-channel` | Live channel between interactive Claude Code sessions: messages by topic, presence, shared context, file claims | `collab-channel@cognikas` | [cognikas/collab-plugin](https://github.com/cognikas/collab-plugin) | Apache-2.0 |
 | `lean-orchestration` | Keep token use low on large, multi-agent tasks: fresh short-lived subagents, capped work streams, the right model per kind of work, reviews matched to risk, a daily budget and a token report | `lean-orchestration@cognikas` | [plugins/lean-orchestration](plugins/lean-orchestration) | MIT |
 | `open-lienzo` | Local, git-versioned copy of your claude.ai artifacts and a viewer for it | `open-lienzo@cognikas` | [cognikas/open-lienzo](https://github.com/cognikas/open-lienzo) | MIT |
+| `save-point` | Save where a session is before you compact, clear, restart or stop: a handoff file that stands on its own, the line to type next, and a suggested and an alternative way to continue | `save-point@cognikas` | [plugins/save-point](plugins/save-point) | MIT |
 | `session-orchestration` | Run one project across several open sessions: one orchestrator, specialized workers, your rules, one place for approvals, a shared folder for state and handoffs, a queue for shared code and an integration branch | `session-orchestration@cognikas` | [plugins/session-orchestration](plugins/session-orchestration) | MIT |
 
 ## Already have a `cognikas` marketplace?

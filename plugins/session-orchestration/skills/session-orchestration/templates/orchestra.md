@@ -5,6 +5,7 @@
 - **Orchestrator:** `<session>`
 - **Folder:** `<path>`
 - **Since:** <date>
+- **Messages:** claude   <!-- or: a2a (<server>), for example a2a (otterm) -->
 
 Written by the orchestrator, only when the person says so.
 
@@ -14,6 +15,8 @@ Written by the orchestrator, only when the person says so.
 | --- | --- | --- | --- | --- |
 | `<session>` | Orchestrator | Order of the work, merging, state, questions for the person. <its own area, if any> | <paths> | <date> |
 | `<session>` | Worker | <one specialty> | <paths> | <date, or "not yet"> |
+
+With `Messages: a2a`, write a session's computer after its name when it isn't the orchestrator's: `<session> on <machine>`. Those sessions can't read this folder.
 
 ## Shared areas
 

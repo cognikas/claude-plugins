@@ -41,6 +41,17 @@ Finish only the step that would leave files broken. Stop the tests and servers y
 No pushes and no messages to people. Answer with "report: paused", and what is half done.
 ```
 
+## Over an a2a server: the last reply is the answer
+
+A worker receives `[shop] work: …` over a2a. It does the work, then ends its turn with this as its last reply, and sends nothing else:
+
+```text
+[shop] report: menu done, feat/menu at 9a8b7c6
+Tested: the web tests, 112 of 112. Not tested: the phone layout on a real device.
+```
+
+When nothing needs saying, the last reply is one short line: `[shop] report: nothing to add`.
+
 ## A list of questions for the person
 
 ```text

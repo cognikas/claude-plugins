@@ -13,7 +13,7 @@ First read the method, `${CLAUDE_PLUGIN_ROOT}/skills/session-orchestration/SKILL
 
 ## 1. Know your own name
 
-`ListAgents` says it on its first line. If it is only an automatic one (usually the folder's name and two characters, like `my-app-3f`), ask the person to give it a real one with `/rename`, and stop there: your folder carries your name.
+`ListAgents` says it on its first line (with `Messages: a2a`, the server's list tool). If it is only an automatic one (usually the folder's name and two characters, like `my-app-3f`), ask the person to give it a real one with `/rename`, and stop there: your folder carries your name.
 
 ## 2. Find the orchestra
 
@@ -25,7 +25,7 @@ Read `~/.session-orchestration/orchestras.json`, the list of orchestras on this 
 
 Never guess, and never become the orchestrator because none was found.
 
-Read the orchestra's `orchestra.md` and `rules.md`. Check with `ListAgents` that the orchestrator named in `orchestra.md` is running. If it isn't, tell the person and stop.
+Read the orchestra's `orchestra.md` and `rules.md`. Check with `ListAgents` (or, with `Messages: a2a`, the server's list tool) that the orchestrator named in `orchestra.md` is running. If it isn't, tell the person and stop.
 
 If this session already belongs to another orchestra, ask the person whether it should leave that one. A session belongs to one at a time.
 
@@ -42,6 +42,8 @@ Then ask for one OK. **This step matters:** rules accepted in another session do
 If this session joined before and the rules have the same version, the earlier OK stands: go on.
 
 ## 4. Join
+
+With `Messages: a2a`, first check that the link to the orchestrator is allowed. If it isn't, ask for it (`request_link`, both ways, with a one-line reason) and tell the person where to allow it. If the server's tools aren't available in this session, say what is missing and send nothing.
 
 Send the orchestrator a `join` message: your name, your responsibility, the version of the rules the person accepted, your folder and branch, and any work in progress, including what isn't committed.
 

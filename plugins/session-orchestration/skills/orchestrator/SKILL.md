@@ -31,7 +31,7 @@ Find out what you can, without changing anything:
 Ask everything in **one numbered list**, each line with the answer you suggest from what you found. The person can reply "ok", or only with the numbers they want to change. Leave out what doesn't apply, such as git questions outside a repository.
 
 1. **Name** of the orchestra, if none was given.
-2. **Folder.** Suggest `orchestra` in the folder that holds the project's checkouts, or else in the project's folder.
+2. **Folder.** Suggest `orchestra` in the folder that holds the project's checkouts, or else in the project's folder. If any session is on another computer, ask whether the orchestra has a shared folder that every computer reaches (a shared or synced drive mounted on each, for example). If it has, suggest the orchestra folder there, and ask for its path on each computer.
 3. **Sessions and responsibilities.** A table with one line per session: its specialty and the code or area it owns. Include what you own yourself.
 4. **What goes ahead without asking.** Suggest: commits on a session's own branch, tests, and messages inside the orchestra.
 5. **What always needs the person's yes.** Suggest: merging to the main branch, releases and deploys, production data, messages to people, text that customers read, spending, accounts and outside services, making anything public, deleting.
@@ -41,6 +41,8 @@ Ask everything in **one numbered list**, each line with the answer you suggest f
    - every session is Claude Code, on this one computer: `Messages: claude`, Claude Code's own session messages;
    - a mix of Claude Code and Codex, or any session on another computer: `Messages: a2a (<server>)`;
    - every session is Codex: `a2a` as well. Codex documents no way for separate Codex sessions to message each other, only for sub-agents inside one session.
+
+   A session is on this computer unless the person says otherwise or the a2a server lists it on another one. A session that isn't running yet counts as on this computer: don't ask about it.
 
    Name the server you found (for example `a2a (otterm)`). If a2a is needed and no a2a server's tools are available in this session, say what is missing (for example: run the sessions in Otterm with a2a switched on), and send nothing until it is. For each session on another computer, ask which computer it is on.
 9. **Reaching the person** when they are away, and a daily budget, if they want either.
@@ -63,7 +65,7 @@ Don't create anything before the answer.
 
 Give them, ready to paste:
 
-- with `Messages: a2a`: say which a2a server it is, and name each session on another computer, with the reminder that it can't read the orchestra folder, so its work and answers go in messages and the git branch. Ask, once, for a link both ways with each worker (`request_link`, both ways, with a one-line reason), so the person can allow them all in one go. Tell them where to allow them, such as Otterm's Agents view;
+- with `Messages: a2a`: say which a2a server it is, and name each session on another computer, and say whether it reaches the orchestra folder through the shared folder or, if not, that what it needs, its work and its answers go in messages and the git branch. Ask, once, for a link both ways with each worker (`request_link`, both ways, with a one-line reason), so the person can allow them all in one go. Tell them where to allow them, such as Otterm's Agents view;
 - the line for each worker session: `/session-orchestration:worker <orchestra> <responsibility>`;
 - for running sessions that don't know the command yet, `/reload-plugins` first;
 - the two lines that make the roles survive a restart, offered for the CLAUDE.md of the folder where the sessions start. Add them only if the person agrees. The paths are relative to that CLAUDE.md:

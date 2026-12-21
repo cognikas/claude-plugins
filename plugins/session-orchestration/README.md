@@ -65,7 +65,10 @@ Each file has one writer. Inside a git repository, the folder is excluded locall
 
 ## Good to know
 
-- It needs a Claude Code version in which sessions on the same computer can message each other. To work with other people's computers, see [collab-channel](https://github.com/cognikas/collab-plugin).
+- **Two ways to message.** Each orchestra has a `Messages:` line, asked once at setup, with a suggestion from who is in it:
+  - `claude`: Claude Code's own session messages. They need a Claude Code version in which sessions on the same computer can message each other. Suggested when every session is Claude Code on this one computer.
+  - `a2a (<server>)`: an a2a server, an MCP server that lets agents in separate sessions, on other computers and in other tools (Claude Code, Codex), find each other and exchange messages. Suggested for a mix of Claude Code and Codex, for any session on another computer, and for all-Codex orchestras, because Codex documents no way for separate sessions to message each other. An example is [Otterm](https://otterm.net): run the sessions in it with a2a switched on, and the first message to an agent asks that agent's person to allow the link. A session's last reply goes back to the sender by itself, so a worker answers by finishing its turn. Sessions on another computer can't read the orchestra folder, so what they need goes in the message or the git branch.
+- To work with other people's computers with Claude Code's own messages, see [collab-channel](https://github.com/cognikas/collab-plugin).
 - The rules tell Claude how to work. They don't replace your permission settings, and you may still see permission prompts.
 - More open sessions use more tokens. For subagents inside one session and for measuring token use, see [lean-orchestration](../lean-orchestration).
 

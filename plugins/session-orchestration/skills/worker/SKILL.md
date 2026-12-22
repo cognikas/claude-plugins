@@ -45,7 +45,7 @@ If this session joined before and the rules have the same version, the earlier O
 
 ## 4. Join
 
-With `Messages: a2a`, first check that the link to the orchestrator is allowed. If it isn't, ask for it (`request_link`, both ways, with a one-line reason) and tell the person where to allow it. If the server's tools aren't available in this session, say what is missing and send nothing.
+With `Messages: a2a`, first check that the link to the orchestrator is allowed (allowing an Otterm orchestra allows it too). If it isn't, ask for it (`request_link`, both ways, with a one-line reason) and tell the person where to allow it. If the server's tools aren't available in this session, say what is missing and send nothing.
 
 Send the orchestrator a `join` message: your name, your responsibility, the version of the rules the person accepted, your folder and branch, and any work in progress, including what isn't committed.
 

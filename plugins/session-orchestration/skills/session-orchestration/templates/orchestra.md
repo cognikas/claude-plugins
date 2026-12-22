@@ -6,8 +6,9 @@
 - **Folder:** `<path>`   <!-- if it is in a shared folder: its path on each computer -->
 - **Since:** <date>
 - **Messages:** claude   <!-- or: a2a (<server>), for example a2a (otterm) -->
+- **Otterm orchestra:** asked   <!-- or: allowed, denied; then its members. Leave the line out without one -->
 
-Written by the orchestrator, only when the person says so.
+Written by the orchestrator, only when the person says so (the `Otterm orchestra:` line, as Otterm answers).
 
 ## Sessions
 

@@ -52,6 +52,12 @@ Tested: the web tests, 112 of 112. Not tested: the phone layout on a real device
 
 When nothing needs saying, the last reply is one short line: `[shop] report: nothing to add`.
 
+In an Otterm orchestra, a message marked `[Otterm a2a · urgent from …]` that arrives mid-turn is answered with the send tool, right away:
+
+```text
+[shop] answer: stopped before the migration, nothing is half done
+```
+
 ## A list of questions for the person
 
 ```text

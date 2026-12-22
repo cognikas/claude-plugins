@@ -23,8 +23,8 @@ Find out what you can, without changing anything:
 ## 2. New, continuing or replacing
 
 - **No orchestra with this name:** go on with step 3.
-- **It exists and this session is its orchestrator:** you are continuing. Read `orchestra.md`, `rules.md`, `board.md`, `questions.md`, every worker's `state.md` and your own `handoff.md`. Tell the person where things stand, and skip the rest.
-- **It exists with another orchestrator:** say who it is and whether that session is running, and ask whether to replace it. If the answer is yes, read the same files, put this session's name in `orchestra.md` and in the list, create your own folder, and tell the workers and the earlier orchestrator.
+- **It exists and this session is its orchestrator:** you are continuing. Read `orchestra.md`, `rules.md`, `board.md`, `questions.md`, every worker's `state.md` and your own `handoff.md`. With an `Otterm orchestra:` line, check it with `orchestra_status`, and if Otterm has none, ask for it again (step 5). Tell the person where things stand, and skip the rest.
+- **It exists with another orchestrator:** say who it is and whether that session is running, and ask whether to replace it. If the answer is yes, read the same files, put this session's name in `orchestra.md` and in the list, create your own folder, and tell the workers and the earlier orchestrator. An Otterm orchestra stays with the earlier one: have it call `orchestra_end`, or ask the person to end it in Otterm's Agents view, then ask for yours (step 5).
 
 ## 3. Ask for the rules, once
 
@@ -65,7 +65,9 @@ Don't create anything before the answer.
 
 Give them, ready to paste:
 
-- with `Messages: a2a`: say which a2a server it is, and name each session on another computer, and say whether it reaches the orchestra folder through the shared folder or, if not, that what it needs, its work and its answers go in messages and the git branch. Ask, once, for a link both ways with each worker (`request_link`, both ways, with a one-line reason), so the person can allow them all in one go. Tell them where to allow them, such as Otterm's Agents view;
+- with `Messages: a2a`: say that the sessions' messages go over an a2a server, naming it (such as Otterm), not Claude Code's own session messages; name each session on another computer, and say whether it reaches the orchestra folder through the shared folder or, if not, that what it needs, its work and its answers go in messages and the git branch. Then get the links, so the person can allow everything in one go:
+  - **Otterm with `orchestra_ask`:** call it once, with the orchestra's name, the workers the list tool shows and a one-line reason, instead of asking link by link. Tell the person to approve it once, in Otterm's Agents view. Write `Otterm orchestra: asked` in `orchestra.md`, with the members; a notice brings the answer (change it to `allowed` or `denied`), so don't wait. Add a worker that isn't running yet with `orchestra_members` when it joins; if none is running, ask when the first one joins.
+  - **Otherwise** (another a2a server, an older Otterm, the orchestra denied, or a session that can't join it): ask, once, for a link both ways with each worker (`request_link`, both ways, with a one-line reason). Tell them where to allow them, such as Otterm's Agents view;
 - the line for each worker session: `/session-orchestration:worker <orchestra> <responsibility>`;
 - for running sessions that don't know the command yet, `/reload-plugins` first;
 - the two lines that make the roles survive a restart, offered for the CLAUDE.md of the folder where the sessions start. Add them only if the person agrees. The paths are relative to that CLAUDE.md:

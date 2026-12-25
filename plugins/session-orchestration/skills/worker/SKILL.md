@@ -41,7 +41,7 @@ Show, in a few lines:
 
 Then ask for one OK. **This step matters:** rules accepted in another session don't count as the person's permission in this one. Don't send anything before the answer.
 
-If this session joined before and the rules have the same version, the earlier OK stands: go on.
+If this session joined before and the rules have the same version, the earlier OK stands: go on. If it only has a role that Otterm confirmed, there is no earlier OK: ask for it now. With it, this is a worker like any other.
 
 ## 4. Join
 

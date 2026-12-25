@@ -66,7 +66,7 @@ Don't create anything before the answer.
 Give them, ready to paste:
 
 - with `Messages: a2a`: say that the sessions' messages go over an a2a server, naming it (such as Otterm), not Claude Code's own session messages; name each session on another computer, and say whether it reaches the orchestra folder through the shared folder or, if not, that what it needs, its work and its answers go in messages and the git branch. Then get the links, so the person can allow everything in one go:
-  - **Otterm with `orchestra_ask`:** call it once, with the orchestra's name, the workers the list tool shows and a one-line reason, instead of asking link by link. Tell the person to approve it once, in Otterm's Agents view. Write `Otterm orchestra: asked` in `orchestra.md`, with the members; a notice brings the answer (change it to `allowed` or `denied`), so don't wait. Add a worker that isn't running yet with `orchestra_members` when it joins; if none is running, ask when the first one joins.
+  - **Otterm with `orchestra_ask`:** call it once, with the orchestra's name, the workers the list tool shows and a one-line reason, instead of asking link by link. If its `powers` would help this orchestra (see "What the orchestrator may do by itself" in the method), name them in that same call, so the person decides everything at once. Tell the person to approve it once, in Otterm's Agents view, and, for each power you named, what you would use it for: it stays off unless they tick it there, on the PC. Write `Otterm orchestra: asked` in `orchestra.md`, with the members; a notice brings the answer (change it to `allowed` or `denied`), so don't wait. Add a worker that isn't running yet with `orchestra_members` when it joins; if none is running, ask when the first one joins.
   - **Otherwise** (another a2a server, an older Otterm, the orchestra denied, or a session that can't join it): ask, once, for a link both ways with each worker (`request_link`, both ways, with a one-line reason). Tell them where to allow them, such as Otterm's Agents view;
 - the line for each worker session: `/session-orchestration:worker <orchestra> <responsibility>`;
 - for running sessions that don't know the command yet, `/reload-plugins` first;
@@ -77,4 +77,4 @@ Give them, ready to paste:
   @orchestra/rules.md
   ```
 
-Don't message sessions to recruit them. A session joins when the person gives it its role.
+Don't message sessions to recruit them. A session joins when the person gives it its role. Only a session that you opened yourself, with the person's permission in Otterm, can take one from you: see "What the orchestrator may do by itself" in the method.

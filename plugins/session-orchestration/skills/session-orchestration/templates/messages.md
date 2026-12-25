@@ -8,6 +8,13 @@ Rules version 2, accepted by the person here. Folder ../shop-web, branch feat/me
 In progress: the new menu. Not committed: 3 files. Nothing running.
 ```
 
+From a session that the orchestrator opened, with a role that Otterm confirms:
+
+```text
+[shop] join: store, for the store page
+Role from Otterm, rules not accepted here. Folder ../shop-store, branch feat/store at 1a2b3c4. Nothing in progress.
+```
+
 ```text
 [shop] welcome: your folder is /work/shop/orchestra/web
 Write handoff.md after each item and before a pause, and put test results in reports/. The other files there are mine.

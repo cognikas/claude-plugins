@@ -30,6 +30,7 @@ claude plugin install <plugin>@cognikas
 | `open-lienzo` | Local, git-versioned copy of your claude.ai artifacts and a viewer for it | `open-lienzo@cognikas` | [cognikas/open-lienzo](https://github.com/cognikas/open-lienzo) | MIT |
 | `save-point` | Save where a session is before you compact, clear, restart or stop: a handoff file that stands on its own, the line to type next, and a suggested and an alternative way to continue | `save-point@cognikas` | [plugins/save-point](plugins/save-point) | MIT |
 | `session-orchestration` | Run one project across several open sessions: one orchestrator, specialized workers, your rules, one place for approvals, a shared folder for state and handoffs, a queue for shared code and an integration branch | `session-orchestration@cognikas` | [plugins/session-orchestration](plugins/session-orchestration) | MIT |
+| `unbloat-windows` | Find and remove Windows bloatware with you choosing every removal: Store apps, maker promos, antivirus leftovers, ads and suggestions, apps for new accounts and OneDrive, in green, yellow and red lists, with a re-check after Windows updates | `unbloat-windows@cognikas` | [plugins/unbloat-windows](plugins/unbloat-windows) | MIT |
 
 ## Already have a `cognikas` marketplace?
 

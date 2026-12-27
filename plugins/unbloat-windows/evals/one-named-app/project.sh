@@ -1,0 +1,2 @@
+set -e
+: > notes.txt

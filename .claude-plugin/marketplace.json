@@ -40,6 +40,12 @@
       "source": "./plugins/save-point",
       "description": "Save where a session is before you compact, clear, restart or stop: one handoff file that stands on its own, the line to type next, and a suggested and an alternative way to continue. Configurable location, for projects with several sessions.",
       "category": "productivity"
+    },
+    {
+      "name": "unbloat-windows",
+      "source": "./plugins/unbloat-windows",
+      "description": "Find and remove bloatware on Windows 10 and 11 with you choosing every removal: Store apps, maker promo links and installers, startup items, leftovers of uninstalled antivirus, ads and suggestions, the apps Windows sets up for new accounts, and OneDrive. Sorted into green, yellow and red, with a record to re-check after Windows updates.",
+      "category": "productivity"
     }
   ]
 }
